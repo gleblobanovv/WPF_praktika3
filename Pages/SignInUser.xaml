@@ -1,0 +1,80 @@
+﻿<Page x:Class="WPF_praktika3.Pages.SignInUser"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WPF_praktika3.Pages"
+      
+      xmlns:main="clr-namespace:WPF_praktika3.Classes"
+      
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="SignInUser">
+
+    <Page.Resources>
+        <main:Users x:Key="user"/>
+    </Page.Resources>
+
+    <Grid>
+        <!--Форма входа пользователя-->
+        <Border CornerRadius="6" 
+        BorderBrush="Black" 
+        Background="Black" 
+        BorderThickness="4" 
+        Grid.Column="0" 
+        Grid.Row="1" 
+        Margin="10,10,10,10"
+        Height="220">
+
+            <StackPanel Background="LightSlateGray" 
+                Grid.Column="0" 
+                Grid.Row="1"
+                DataContext="{StaticResource user}">
+
+                <Label Content="Форма входа" 
+               Margin="5,0,0,0" 
+               FontSize="13" 
+               HorizontalContentAlignment="Center"/>
+
+                <!--Идентификатор-->
+                <Label Content="Идентификатор"
+               Margin="5,0,0,0" 
+               FontSize="13"/>
+
+                <TextBox Height="30" 
+                 Margin="5,0,5,5"
+                 Name="txtId"/>
+
+                <!--Пароль-->
+                <Label Content="Пароль" 
+               Margin="5,0,0,0" 
+               FontSize="13"/>
+
+                <TextBox Height="30" 
+                 Margin="5,0,5,5" 
+                 Text="{Binding Password}"
+                 Name="txtPassword"/>
+
+                <StackPanel Orientation="Horizontal" >
+                    <Button Content="Войти" 
+                        Width="150" 
+                        Height="25" 
+                        Margin="20,20,0,0" 
+                        FontSize="15" 
+                        Background="Gray" 
+                        Foreground="White" 
+                        Click="Button_Click_1"/>
+
+                    <Button Content="Зарегистрироваться" 
+                            Width="150" 
+                            Height="25" 
+                            Margin="20,20,0,0" 
+                            FontSize="15" 
+                            Background="Gray" 
+                            Foreground="White" 
+                            Click="Button_Click_Register"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
